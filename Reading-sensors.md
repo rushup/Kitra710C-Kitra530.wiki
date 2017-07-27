@@ -93,7 +93,7 @@ dnf install kernel-tools
 iio_generic_buffer --device-num 2 -g -c 10
 ```
 
-![iio_d2](Y:\NOW\RUSHUP\KITRA\2017-3002.kitra530\GITHUB\Kitra530.wiki\reading-sesnors-res\iio_d2.PNG)
+![iio_d2](https://raw.githubusercontent.com/wiki/rushup/kitra530/reading-sesnors-res/iio_d2.PNG)
 
 
 To handle high sample rate you will also require to modify /buffer/length and /buffer/watermark according to your requirements.
