@@ -174,8 +174,6 @@ echo 1 > scan_elements/in_magn_y_en
 echo 1 > scan_elements/in_magn_z_en 
 echo 1 > scan_elements/in_timestamp_en #nanoseconds timestamp
 
-echo "lsm303agr_magn-trigger" > trigger/current_trigger
-
 # Enable buffer
 echo 1 > buffer/enable
 ```
