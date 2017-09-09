@@ -122,8 +122,8 @@ Each event may require different sample rate to work correctly:
 
 
 ```bash
-#Enable tap
-echo 1 > event_tap_en
+#Enable tilt
+echo 1 > event_tilt_en
 ```
 
 Now rotate the board at 180°
