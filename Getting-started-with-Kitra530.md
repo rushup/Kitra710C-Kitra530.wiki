@@ -217,7 +217,7 @@ msg.headers = {
 };
 
 msg.payload = {
-"data": {"prox1": msg.payload},
+"data": {"prox1": msg.proximity},
 
 "sdid": "[YOUR_DEVICE_ID]",
 
