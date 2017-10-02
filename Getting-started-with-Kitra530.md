@@ -37,13 +37,10 @@ Check the [datasheet](https://github.com/rushup/Kitra530/tree/master/Datasheets)
 
 -  Plug the antennas
 
-   -  **Caution**: Do not apply power (enable) the radio chips before connecting antennas or dam-
-
-      age to the chip may result. 
+   -  **Caution**: Do not apply power (enable) the radio chips before connecting antennas or damage to the chip may result. 
 
    -  **5GHz Wi-Fi prescription**: In the frequency band 5150-5350 MHz, the use of the KITRA 530
-
-      with Wi-Fi wireless communications are restricted to indoor use only.
+with Wi-Fi wireless communications are restricted to indoor use only.
 
 -  Plug the power supply (12V)
 
