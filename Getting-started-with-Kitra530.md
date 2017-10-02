@@ -70,7 +70,7 @@ That means the flashing has finished.
 
    ![](https://raw.githubusercontent.com/wiki/rushup/kitra530/getting-started-res/img3.5.png)
 
-
+User and password are **root** by default.
 
 ## 3.0 COMMUNICATE WITH ARTIK
 
