@@ -20,7 +20,7 @@ Check the [datasheet](https://github.com/rushup/Kitra530/tree/master/Datasheets)
 ### 2.2 Software required
 
 -   FT232 Virtual COM port driver (http://www.ftdichip.com/Drivers/D2XX.htm)
--   Latest Kitra530 image (http://rushup.tech/download/kitra530)
+-   Latest Kitra530 image (http://rushup.tech/kitra530/)
 -   [Etcher](https://etcher.io/) or equivalent software to flash the image into a micro-SD card
 
 ### 2.3 First setup
