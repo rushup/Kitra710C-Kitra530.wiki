@@ -1,6 +1,6 @@
 ## This is a draft
 
-## STEP 1 - BACKUP ROOTFS
+## STEP 1 - BACKUP ROOTFS OF MMC
 
 Turn on the board in MMC mode (Pin 4 of the boot switch to off), and plug an empty USB stick or an empty sdcard.
 
@@ -11,7 +11,9 @@ mkdir /mnt/SD
 mount /dev/mmcblk1p1 /mnt/SD #for sd
 mount /dev/sdb1 /mnt/SD #for usb
 
-dd if=/dev/mmcblk0p3 of=/mnt/SD/rootfs.raw conv=fsync
+lsblk  #check where / is mounted
+
+dd if=/dev/mmcblk0pX of=/mnt/SD/rootfs.raw conv=fsync
 
 umount /mnt/SD
 ```
