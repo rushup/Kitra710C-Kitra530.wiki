@@ -1,4 +1,3 @@
-Welcome to the Kitra530 wiki!
 
 [Getting started](https://github.com/rushup/Kitra530/wiki/Getting-started-with-Kitra530)
 
