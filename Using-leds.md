@@ -24,6 +24,8 @@ echo 0 > red/brightness
 echo 0 > green/brightness
 ```
 
+*note: full dimming only works on Kitra530. For Kitra710C dimming works only starting from 50%.*
+
 ## DISCLAIMERS
 
 Products and specifications discussed herein are for reference purposes only. All information discussed herein is provided on an "AS IS" basis, without warranties of any kind. This document and all information discussed herein remain the sole and exclusive property of Rush Up. No license of any patent, copyright, mask work, trademark or any other intellectual property right is granted by one party to the other party under this document, by implication, estoppel or other-wise.
