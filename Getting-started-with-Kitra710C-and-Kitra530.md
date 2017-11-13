@@ -11,7 +11,7 @@ Check the [datasheet](https://github.com/rushup/Kitra530/tree/master/Datasheets)
 
 ### 2.1 Hardware required
 
--   Kitra530 board
+-   Kitra710C or Kitra530 board
 -   12V power supply
 -   1 micro-usb cable
 -   1 PC
@@ -20,7 +20,7 @@ Check the [datasheet](https://github.com/rushup/Kitra530/tree/master/Datasheets)
 ### 2.2 Software required
 
 -   FT232 Virtual COM port driver (http://www.ftdichip.com/Drivers/D2XX.htm)
--   Latest Kitra530 image (http://rushup.tech/kitra530/)
+-   Latest Kitra710C or Kitra530 image (http://rushup.tech/kitra530/ or http://rushup.tech/kitra710C/)
 -   [Etcher](https://etcher.io/) or equivalent software to flash the image into a micro-SD card
 
 ### 2.3 First setup
@@ -30,7 +30,7 @@ Check the [datasheet](https://github.com/rushup/Kitra530/tree/master/Datasheets)
 
 - Flash a micro-SD card with the downloaded image
   ![img3](https://raw.githubusercontent.com/wiki/rushup/kitra530/getting-started-res/img3.1.png)
-- Insert the micro-SD card into Kitra530
+- Insert the micro-SD card into the board
 - Set the BOOT switch pin 4 ON and leave the other to OFF
 
    ![](https://raw.githubusercontent.com/wiki/rushup/kitra530/getting-started-res/img3.2.png)
@@ -39,7 +39,7 @@ Check the [datasheet](https://github.com/rushup/Kitra530/tree/master/Datasheets)
 
    -  **Caution**: Do not apply power (enable) the radio chips before connecting antennas or damage to the chip may result. 
 
-   -  **5GHz Wi-Fi prescription**: In the frequency band 5150-5350 MHz, the use of the KITRA 530
+   -  **5GHz Wi-Fi prescription**: In the frequency band 5150-5350 MHz, the use of the Kitra530 and Kitra710C
 with Wi-Fi wireless communications are restricted to indoor use only.
 
 -  Plug the power supply (12V)
@@ -136,7 +136,7 @@ You should see something like this:
 ```
 Now select on the top-right menu "manage palette" and install these packages:
 
-- node-red-contrib-kitra530
+- node-red-contrib-kitra530  #it's valid for Kitra710C too
 ```
 
 ## 4.0 WRITING YOUR OWN NODE-RED APPLICATION
@@ -243,7 +243,10 @@ node and setting the “Repeat” field to “interval”.
 ## 9.0 CUSTOM KERNEL
 
 You may also be interested in changing kernel configuration.
-You can find the kernel source code [here](https://github.com/rushup/Kitra530-kernel).
+You can find the kernel source code here:
+
+* [Kitra710C](https://github.com/rushup/Kitra710C-kernel)
+* [Kitra530](https://github.com/rushup/Kitra530-kernel)
 
 ## 10.0 OTHER RESOURCES
 
