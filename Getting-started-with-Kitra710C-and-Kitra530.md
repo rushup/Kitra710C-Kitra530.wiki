@@ -44,9 +44,10 @@ with Wi-Fi wireless communications are restricted to indoor use only.
 
 -  Plug the power supply (12V)
 
+-  The board will turn on automatically
+
 -  Plug the micro-usb cable to a PC
 
--  Turn on the board by pressing the POWER button for 2 seconds
 
    ![](https://raw.githubusercontent.com/wiki/rushup/kitra530/getting-started-res/img3.3.png)
 
