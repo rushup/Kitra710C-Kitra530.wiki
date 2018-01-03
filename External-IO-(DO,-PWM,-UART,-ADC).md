@@ -1,3 +1,6 @@
+
+![external-io](https://raw.githubusercontent.com/wiki/rushup/kitra530/external-io/external-io.png)
+
 ### PWM - DO
 
 `cd /sys/class/pwm/pwmchip0`
@@ -18,10 +21,10 @@
 
 `echo 1 > enable`
 
-| Linux  | Label  |
-|--------|--------|
-| pwm0   |  PWM1  |
-| pwm2   |  PWM0 |
+| Linux | Label |
+| ----- | ----- |
+| pwm0  | PWM1  |
+| pwm2  | PWM0  |
 
 
 If you have some issue and not see any output, try toggling the enable file.
