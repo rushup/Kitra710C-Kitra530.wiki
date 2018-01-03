@@ -252,7 +252,7 @@ cat in_proximity_input
 
 ```
 
-Currently reading a oneshot proximity is only the operation allowed.
+Currently reading a oneshot proximity is the only operation allowed.
 
 In the future we'll also provide a buffer stream on /dev/ to allocate proximity and signal rate measurements.
 
