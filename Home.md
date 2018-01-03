@@ -5,4 +5,6 @@
 
 [Using leds](https://github.com/rushup/Kitra530/wiki/Using-leds)
 
+[External IO](https://github.com/rushup/Kitra710C-Kitra530/wiki/External-IO-(DO,-PWM,-UART,-ADC))
+
 [Set unique MAC for ethernet](https://github.com/rushup/Kitra710C-Kitra530/wiki/Set-unique-MAC-for-ethernet)
