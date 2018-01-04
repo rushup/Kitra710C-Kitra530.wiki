@@ -51,3 +51,15 @@ WantedBy=multi-user.target
 
 ### Enable service
 `systemctl enable macspoof.service`
+
+### More
+
+You can also get the serial number with the following command:
+
+Kitra710C:
+
+`cat /sys/firmware/devicetree/base/serial-number`
+
+Kitra530:
+
+`cat /proc/cpuinfo`
