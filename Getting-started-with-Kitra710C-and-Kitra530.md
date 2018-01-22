@@ -75,10 +75,47 @@ User and password are **root** by default.
 
 ## 3.0 COMMUNICATE WITH ARTIK
 
-### 3.1 Setup guides needed
+### 3.1 Connect to WiFi
 
--   Guide for Wifi [*click here*](https://developer.artik.io/documentation/developer-guide/ethernet-wifi/wifi.html)
+Connect to your Wi-Fi network:
 
+**Using connection manager**
+
+Run:
+`connmanctl`
+
+You will get a new '>' prompt.
+
+```
+>scan wifi
+>agent on
+>services
+>connect wifi_xxxx
+>quit
+```
+
+
+Once the Wi-Fi is configured, you can connect with ssh from your PC. You can check your ip address with:
+
+`ifconfig wlan0`
+
+At next reboot the board will connect to the network by itself.
+
+**Manual configuration**
+
+Do not do this if you already connected with a connection manager.
+
+```
+systemctl stop connman
+systemctl disable connman
+systemctl enable wpa_supplicant
+wpa_passphrase <SSID> <PASSWD> >> /etc/wpa_supplicant/wpa_supplicant.conf
+systemctl restart wpa_supplicant
+# wait some seconds
+iwconfig # check if <SSID> was joined
+dhclient wlan0 #Get valid ip address
+```
+At next reboot you will only need to run `dhclient wlan0`.
 
 
 ### 3.2 Node red installation (Fedora)
@@ -105,6 +142,8 @@ $ npm install -g node-red
 ### 3.3 Node red installation (Ubuntu)
 
 ```
+$ sudo apt-get update
+
 $ sudo apt-get install nodejs-legacy
 
 $ sudo apt-get install npm
