@@ -135,8 +135,18 @@ dhclient wlan0 #Get valid ip address
 ```
 At next reboot you will only need to run `dhclient wlan0`.
 
+### 3.2 Bring Artik up-to-date
+```
+$ apt-key add /var/lib/apt/keyrings/artik-platform-keyring.gpg
 
-### 3.2 Node red installation (Fedora)
+$ echo "deb http://repo.artik.cloud/artik/bin/pub/artik/ubuntu xenial main" > /etc/apt/sources.list.d/artik-e2e-sources.list
+
+$ apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 55955AEB
+
+$ apt update
+```
+
+### 3.3 Node red installation (Fedora)
 
 You need to install node, npm, node-red and node-red-contrib-kitra.
 ```
@@ -157,7 +167,7 @@ $ reboot #required for upgrade
 $ npm install -g node-red
 ```
 
-### 3.3 Node red installation (Ubuntu)
+### 3.4 Node red installation (Ubuntu)
 
 ```
 $ sudo apt-get update
@@ -171,7 +181,7 @@ $ sudo apt-get install -y build-essential
 $ sudo npm install -g --unsafe-perm node-red
 ```
 
-### 3.4 Node red execution
+### 3.5 Node red execution
 
 Check your ip address with *ifconfig wlan0* and write it down.
 
