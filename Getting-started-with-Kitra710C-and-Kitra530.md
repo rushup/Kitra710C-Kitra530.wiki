@@ -168,9 +168,7 @@ $ sudo apt-get install -y nodejs
 
 $ sudo apt-get install -y build-essential
 
-$ sudo apt-get install -y npm
-
-$ sudo npm install -g node-red
+$ sudo npm install -g --unsafe-perm node-red
 ```
 
 ### 3.4 Node red execution
