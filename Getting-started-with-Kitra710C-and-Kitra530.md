@@ -60,10 +60,14 @@ Check the [datasheet](https://github.com/rushup/Kitra530/tree/master/Datasheets)
   Control Panel->Device Manager
 
   ![](https://raw.githubusercontent.com/wiki/rushup/kitra530/getting-started-res/img3.2.1.jpg)
+  
+  Select Serial COMX in Tera Term with baudrate set to 115200.
 
   **Linux**:
 
   `dmesg | grep tty`
+
+  `screen /dev/ttyUSBX 115200`
 
 - Plug the power supply (12V)
 
