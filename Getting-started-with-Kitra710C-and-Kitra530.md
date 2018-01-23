@@ -19,9 +19,17 @@ Check the [datasheet](https://github.com/rushup/Kitra530/tree/master/Datasheets)
 
 ### 2.2 Software required
 
--   FT232 Virtual COM port driver (http://www.ftdichip.com/Drivers/D2XX.htm)
+**Windows**:
+
 -   Latest Kitra710C or Kitra530 image (http://rushup.tech/kitra530/ or http://rushup.tech/kitra710C/)
 -   [Etcher](https://etcher.io/) or equivalent software to flash the image into a micro-SD card
+-   Tera Term Serial port terminal (https://osdn.net/projects/ttssh2/releases/) or equivalent
+
+**Linux** (Ubuntu):
+
+- Latest Kitra710C or Kitra530 image (http://rushup.tech/kitra530/ or http://rushup.tech/kitra710C/)
+- [Etcher](https://etcher.io/) or equivalent software to flash the image into a micro-SD card
+- Screen (apt-get install screen)
 
 ### 2.3 First setup
 
@@ -40,20 +48,26 @@ Check the [datasheet](https://github.com/rushup/Kitra530/tree/master/Datasheets)
    -  **Caution**: Do not apply power (enable) the radio chips before connecting antennas or damage to the chip may result. 
 
    -  **5GHz Wi-Fi prescription**: In the frequency band 5150-5350 MHz, the use of the Kitra530 and Kitra710C
-with Wi-Fi wireless communications are restricted to indoor use only.
+     with Wi-Fi wireless communications are restricted to indoor use only.
 
--  Plug the power supply (12V)
-
--  The board will turn on automatically
-
--  Plug the micro-usb cable to a PC
+-  Plug the micro-usb cable from USB-DBG to a PC
 
 
-   ![](https://raw.githubusercontent.com/wiki/rushup/kitra530/getting-started-res/img3.3.png)
+- Open the serial terminal on the PC and select the COM port of the device.
 
-You can check serial output see the flashing procedure.
+  **Windows**:
 
-​	*Guide for serial communication [click here](https://developer.artik.io/documentation/artik/getting-started/communicating-pc.html) (Press enter in the terminal to see if it is working).*
+  Control Panel->Device Manager
+
+  ![](https://raw.githubusercontent.com/wiki/rushup/kitra530/getting-started-res/img3.2.1.jpg)
+
+  **Linux**:
+
+  `dmesg | grep tty`
+
+- Plug the power supply (12V)
+
+- The board will turn on automatically
 
 When you seen the following:
 
@@ -79,7 +93,7 @@ User and password are **root** by default.
 
 Connect to your Wi-Fi network:
 
-**Using connection manager**
+**Using connection manager**:
 
 Run:
 `connmanctl`
@@ -101,7 +115,7 @@ Once the Wi-Fi is configured, you can connect with ssh from your PC. You can che
 
 At next reboot the board will connect to the network by itself.
 
-**Manual configuration**
+**Manual configuration**:
 
 Do not do this if you already connected with a connection manager.
 
@@ -144,9 +158,13 @@ $ npm install -g node-red
 ```
 $ sudo apt-get update
 
-$ sudo apt-get install nodejs-legacy
+$ curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
 
-$ sudo apt-get install npm
+$ sudo apt-get install -y nodejs
+
+$ sudo apt-get install -y build-essential
+
+$ sudo apt-get install -y npm
 
 $ sudo npm install -g node-red
 ```
@@ -176,8 +194,10 @@ You should see something like this:
 ```
 Now select on the top-right menu "manage palette" and install these packages:
 
-- node-red-contrib-kitra530  #it's valid for Kitra710C too
+- node-red-contrib-kitra530
 ```
+
+Kitra530 and kitra710C have the same sensor, future Kitra710C package will just be a mirror of Kitra530.
 
 ## 4.0 WRITING YOUR OWN NODE-RED APPLICATION
 
