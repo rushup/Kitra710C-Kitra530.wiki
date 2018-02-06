@@ -184,9 +184,15 @@ The format of the data is described in scan_elements/\<channel\>\_type.
 
 To try it out:
 
+**On Fedora:**
 ```bash
 dnf install kernel-tools
+```
+**On Ubuntu:**
 
+Compile iio_generic_buffer.c here: https://github.com/torvalds/linux/tree/master/tools/iio
+
+```bash
 iio_generic_buffer --device-num 4 --trigger-name trigger1
 ```
 
