@@ -1,4 +1,3 @@
-# 1 FIRST STEP 
 ## 1.1 Software required ## 
 * [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)
 * [Serial Plot](https://hackaday.io/project/5334-serialplot-realtime-plotting-software)
@@ -48,13 +47,13 @@
 
 * Open Control panel > Device manager to see the name of serial port
 
-## 1.3 Upload the .c, .h and CMakeLists.txt files to the board ## 
-* Open "Git Bash" and clone the repository real_time_plot on the board
+## 1.3 Clone the repository
+
+`# apt-get install git`
 
 `# git clone https://github.com/rushup/Kitra710C-real-time-plot.git` 
 
 ## 1.4 Build the project ##
-* Open the terminal and open the repository before created with "git clone" command
 
 * Build the project
 
