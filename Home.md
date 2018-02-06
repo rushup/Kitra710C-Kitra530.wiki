@@ -3,6 +3,8 @@
 
 [Reading sesors](https://github.com/rushup/Kitra530/wiki/Reading-sensors)
 
+[Sensors real time plot](https://github.com/rushup/Kitra710C-Kitra530/wiki/Sensors-real-time-plot)
+
 [Using leds](https://github.com/rushup/Kitra530/wiki/Using-leds)
 
 [External IO](https://github.com/rushup/Kitra710C-Kitra530/wiki/External-IO-(DO,-PWM,-UART,-ADC))
