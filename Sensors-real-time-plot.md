@@ -49,7 +49,7 @@
 
 ## 1.3 Clone the repository
 
-`# apt-get install git`
+`# apt-get install git cmake build-essential`
 
 `# git clone https://github.com/rushup/Kitra710C-real-time-plot.git` 
 
