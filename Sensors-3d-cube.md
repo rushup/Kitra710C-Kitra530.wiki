@@ -11,7 +11,7 @@ This demo show the use of the sensors (accelerometer, gyrscope) mounted on the b
 
 `# apt-get install git build-essential`
 
-`# git clone <repo adress>`
+`# git clone https://github.com/rushup/Kitra710C-3d-cube-sensors.git`
 
 ## 1.3 Build and run the project
 
