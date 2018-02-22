@@ -1,0 +1,133 @@
+
+## 1. Setup board
+
+```bash
+apt update
+apt upgrade
+```
+
+Download the GPU libraries: [LINK](https://developer.artik.io/downloads/qt-ubuntu-64bit/download)
+
+```bash
+dpkg -i libdrm*.deb
+apt install -f
+dpkg -i opengl-es-mali-utgard-wayland_7.0-2.1_arm64.deb
+apt-get install libharfbuzz0b
+apt-get install *libinput
+apt-get install -f
+```
+
+**Do NOT install Qt from the downloaded archive, we'll install a more complete package afterwards**
+
+Create a file 'kms.json' in your root directory to hold the configuration parameters:
+
+```json
+{
+  "device": "/dev/dri/card0",
+  "hwcursor": false,
+  "outputs": [
+    {
+    "name": "LVDS1",
+    "mode": "1024x600"
+    },
+    {
+    "name": "UNKNOWN1",
+    "mode": "1080x1920"
+    },
+    {
+    "name": "HDMI1",
+    "mode": "1920x1080"
+    }
+  ]
+}
+```
+
+Download qt5_full_inst.tar.gz
+
+It contains full set of qt libraries, including charts and controls.
+
+```bash
+mkdir -p /usr/local/qt5
+tar xf ~/qt5_inst.tar.gz -C /usr/local/qt5
+echo /usr/local/qt5/lib | tee /etc/ld.so.conf.d/01-qt5.conf
+ldconfig
+rm ~/qt5_inst.tar.gz
+```
+
+Unzipped size is around 500MB, you can reduce it by removing the *examples* folder.
+
+## 2. Setup PC (Ubuntu 16.04 LTS 64bit)
+
+### Install Qt
+
+Download Qt from [LINK](https://www.qt.io/)
+
+Select the OpenSource version and select Qt5.9.2 during the installation.
+
+### Install Compiler
+
+```bash
+apt-get update
+sudo apt install gcc-aarch64-linux-gnu g++-aarch64-linux-gnu gdb-multiarch
+```
+
+### Copy sysroot to you PC or do a remote mount
+
+```bash
+sudo apt-get install sshfs
+mkdir -p ~/qt5/artik710_sysroot_remote
+sshfs root@{board_ip}:/ ~/qt5/artik710_sysroot_remote
+```
+
+### Create a Custom Qt Kit
+
+- Devices->Add Devices
+
+
+Select "Generic Linux Device" and insert the ip address of your board named "Artik710"
+
+- Options->Build&Run->Debugger
+
+
+Check that gdb-multiarch are detected, if not add it manually.
+
+![](https://raw.githubusercontent.com/wiki/rushup/kitra530/cross-compile-qt5-res/img4.PNG)
+
+- Options->Build&Run->Compiler
+
+
+Check that GCC arm64 and G++ arm64 are detected, if not add them manually.
+
+![](https://raw.githubusercontent.com/wiki/rushup/kitra530/cross-compile-qt5-res/img3.PNG)
+
+
+- Options->Build&Run->Qt Version
+
+
+Add manually the qmake file at ~/qt5/artik710_sysroot_remote
+
+![](https://raw.githubusercontent.com/wiki/rushup/kitra530/cross-compile-qt5-res/img2.PNG)
+
+
+
+- Options->Build&Run->Kits
+
+
+Add a new kit with the following configuration:
+
+![](https://raw.githubusercontent.com/wiki/rushup/kitra530/cross-compile-qt5-res/img1.PNG)
+
+- Create now a new Qt Quick project.
+
+Select **Artik710** and both **Desktop GCC 64bit** as targets.
+
+On Project->Artik710->Run->Run enviroment add the following:
+
+QT_QPA_EGLFS_KMS_CONFIG {kms.json location}
+
+![](https://raw.githubusercontent.com/wiki/rushup/kitra530/cross-compile-qt5-res/img5.PNG)
+
+You can now deploy your project remotely on Artik710 or on your Desktop sharing the same source code.
+
+![](https://raw.githubusercontent.com/wiki/rushup/kitra530/cross-compile-qt5-res/img6.PNG)
+
