@@ -112,10 +112,16 @@ You will get a new '>' prompt.
 >quit
 ```
 
-
 Once the Wi-Fi is configured, you can connect with ssh from your PC. You can check your ip address with:
 
 `ifconfig wlan0`
+
+If you need to set a static ip:
+
+```
+connmanctl config wifi_xxxx --ipv4 manual <ip> <subnet> <gateway>
+connmanctl config wifi_xxxx --nameservers 8.8.8.8
+```
 
 At next reboot the board will connect to the network by itself.
 
