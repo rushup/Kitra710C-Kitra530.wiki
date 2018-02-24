@@ -131,11 +131,11 @@ On Project->Artik710->Run->Run enviroment add the following:
 
 QT_QPA_EGLFS_KMS_CONFIG {kms.json location}
 
-[[https://raw.githubusercontent.com/wiki/rushup/kitra530/cross-compile-qt5-res/img5.PNG]]
+[[/cross-compile-qt5-res/img5.PNG]]
 
 You can now deploy your project remotely on Artik710 or on your Desktop sharing the same source code.
 
-[[https://raw.githubusercontent.com/wiki/rushup/kitra530/cross-compile-qt5-res/img6.PNG]]
+[[/cross-compile-qt5-res/img6.PNG]]
 
 ## 2. Setup PC (Any) - Method 2 (cmake)
 
