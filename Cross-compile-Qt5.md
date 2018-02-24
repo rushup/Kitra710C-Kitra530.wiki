@@ -101,27 +101,27 @@ Select "Generic Linux Device" and insert the ip address of your board named "Art
 
 Check that gdb-multiarch are detected, if not add it manually.
 
-![](https://raw.githubusercontent.com/wiki/rushup/kitra530/cross-compile-qt5-res/img4.PNG)
+[[/cross-compile-qt5-res/img4.PNG]]
 
 - Options->Build&Run->Compiler
 
 
 Check that GCC arm64 and G++ arm64 are detected, if not add them manually.
 
-![](https://raw.githubusercontent.com/wiki/rushup/kitra530/cross-compile-qt5-res/img3.PNG)
+[[/cross-compile-qt5-res/img3.PNG]]
 
 - Options->Build&Run->Qt Version
 
 Add manually the qmake file at ~/qt5/artik710_sysroot_remote
 
-![](https://raw.githubusercontent.com/wiki/rushup/kitra530/cross-compile-qt5-res/img2.PNG)
+[[/cross-compile-qt5-res/img2.PNG]]
 
 
 - Options->Build&Run->Kits
 
 Add a new kit with the following configuration:
 
-![](https://raw.githubusercontent.com/wiki/rushup/kitra530/cross-compile-qt5-res/img1.PNG)
+[[/cross-compile-qt5-res/img1.PNG]]
 
 - Create now a new Qt Quick project.
 
@@ -131,11 +131,11 @@ On Project->Artik710->Run->Run enviroment add the following:
 
 QT_QPA_EGLFS_KMS_CONFIG {kms.json location}
 
-![](https://raw.githubusercontent.com/wiki/rushup/kitra530/cross-compile-qt5-res/img5.PNG)
+[[https://raw.githubusercontent.com/wiki/rushup/kitra530/cross-compile-qt5-res/img5.PNG]]
 
 You can now deploy your project remotely on Artik710 or on your Desktop sharing the same source code.
 
-![](https://raw.githubusercontent.com/wiki/rushup/kitra530/cross-compile-qt5-res/img6.PNG)
+[[https://raw.githubusercontent.com/wiki/rushup/kitra530/cross-compile-qt5-res/img6.PNG]]
 
 ## 2. Setup PC (Any) - Method 2 (cmake)
 
