@@ -43,7 +43,7 @@ Create a file 'kms.json' in your root directory to hold the configuration parame
 }
 ```
 
-Download qt5_full_inst.tar.gz
+Download qt5_full_inst.tar.gz on your HOST PC and then copy it to your board.
 
 It contains full set of qt libraries, including charts and controls.
 
@@ -57,7 +57,7 @@ rm ~/qt5_inst.tar.gz
 
 Unzipped size is around 500MB, you can reduce it by removing the *examples* folder.
 
-## 2. Setup PC (Ubuntu 16.04 LTS 64bit)
+## 2. Setup PC (Ubuntu 16.04 LTS 64bit) - Method 1 (qmake)
 
 ### Install Qt
 
@@ -76,8 +76,17 @@ sudo apt install gcc-aarch64-linux-gnu g++-aarch64-linux-gnu gdb-multiarch
 
 ```bash
 sudo apt-get install sshfs
-mkdir -p ~/qt5/artik710_sysroot_remote
-sshfs root@{board_ip}:/ ~/qt5/artik710_sysroot_remote
+mkdir -p ~/artik710_sysroot_remote
+sshfs root@{board_ip}:/ ~/artik710_sysroot_remote
+```
+
+### Unzip qt_inst locally
+
+```bash
+tar xf ~/qt5_inst.tar.gz -C ~/qt_inst
+sudo qmake ~/qt_inst/bin/qmake --set QT_INSTALL_PREFIX <absolute_path_to_qt_inst>
+sudo qmake ~/qt_inst/bin/qmake --set QT_HOST_PREFIX <absolute_path_to_qt_inst>
+sudo qmake ~/qt_inst/bin/qmake --set QT_SYSROOT <absolute_path_to_artik710_sysroot>
 ```
 
 ### Create a Custom Qt Kit
@@ -101,18 +110,14 @@ Check that GCC arm64 and G++ arm64 are detected, if not add them manually.
 
 ![](https://raw.githubusercontent.com/wiki/rushup/kitra530/cross-compile-qt5-res/img3.PNG)
 
-
 - Options->Build&Run->Qt Version
-
 
 Add manually the qmake file at ~/qt5/artik710_sysroot_remote
 
 ![](https://raw.githubusercontent.com/wiki/rushup/kitra530/cross-compile-qt5-res/img2.PNG)
 
 
-
 - Options->Build&Run->Kits
-
 
 Add a new kit with the following configuration:
 
@@ -132,3 +137,6 @@ You can now deploy your project remotely on Artik710 or on your Desktop sharing 
 
 ![](https://raw.githubusercontent.com/wiki/rushup/kitra530/cross-compile-qt5-res/img6.PNG)
 
+## 2. Setup PC (Any) - Method 2 (cmake)
+
+*TODO*
