@@ -43,7 +43,7 @@ Create a file 'kms.json' in your root directory to hold the configuration parame
 }
 ```
 
-Download qt5_full_inst.tar.gz on your HOST PC and then copy it to your board.
+Download [qt5.9.2_full_inst_os3.0.0_plat-x64-xplat-arm64](http://www.rushup.tech/files/qt5.9.2_full_inst_os3.0.0_plat-x64-xplat-arm64.tar.gz) on your HOST PC and then copy it to your board.
 
 It contains full set of qt libraries, including charts and controls.
 
