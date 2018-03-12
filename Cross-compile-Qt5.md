@@ -200,9 +200,11 @@ CMAKE_DEVICE:STRING=ARTIK710
 CMAKE_SYSROOT:STRING=<sysroot_path>
 ```
 
-- Download example project HERE
+- Download example project [HERE](https://raw.githubusercontent.com/wiki/rushup/kitra530/cross-compile-qt5-res/QtCmakeExample.tar.gz)
 
-Select **Artik710-CMake** and both **Desktop GCC 64bit** as targets.
+- Select File->Open Project->CMakeList.txt
+
+- Select **Artik710-CMake** and both **Desktop GCC 64bit** as targets.
 
 On Project->Artik710->Run->Run enviroment add the following:
 
