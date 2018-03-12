@@ -13,6 +13,7 @@ Download the GPU libraries: [LINK](https://developer.artik.io/downloads/qt-ubunt
 dpkg -i libdrm*.deb
 apt install -f
 dpkg -i opengl-es-mali-utgard-wayland_7.0-2.1_arm64.deb
+apt-get install -f
 apt-get install libharfbuzz0b
 apt-get install *libinput
 apt-get install -f
@@ -154,9 +155,11 @@ sudo apt install gcc-aarch64-linux-gnu g++-aarch64-linux-gnu gdb-multiarch cmake
 
 ### Copy sysroot to you PC or do a remote mount
 
-`sudo apt-get install sshfs`
-`mkdir -p ~/artik710_sysroot_remote`
-`sshfs root@{board_ip}:/ ~/artik710_sysroot_remote`
+```bash
+sudo apt-get install sshfs
+mkdir -p ~/artik710_sysroot_remote
+sshfs root@{board_ip}:/ ~/artik710_sysroot_remote
+```
 
 ### Create a Custom Qt Kit
 
@@ -190,10 +193,12 @@ Add a new kit with the following configuration:
 
 Now change "Cmake Configuration" by clicking "Change" button, like this:
 
-`CMAKE_CXX_COMPILER:STRING=%{Compiler:Executable:Cxx}`
-`CMAKE_C_COMPILER:STRING=%{Compiler:Executable:C}`
-`CMAKE_DEVICE:STRING=ARTIK710`
-`CMAKE_SYSROOT:STRING=<sysroot_path>`
+```
+CMAKE_CXX_COMPILER:STRING=%{Compiler:Executable:Cxx}
+CMAKE_C_COMPILER:STRING=%{Compiler:Executable:C}
+CMAKE_DEVICE:STRING=ARTIK710
+CMAKE_SYSROOT:STRING=<sysroot_path>
+```
 
 - Download example project HERE
 
@@ -208,3 +213,17 @@ QT_QPA_EGLFS_KMS_CONFIG {kms.json location}
 You can now deploy your project remotely on Artik710 or on your Desktop sharing the same source code.
 
 [[/cross-compile-qt5-res/img6.PNG]]
+
+## Common issues
+
+**GL_LIBS UNDEFINED during Cmake run**
+
+Check the sysroot under /usr/lib/aarch-64-linux-gnu/mesa-egl.
+
+It must contain Egl.so and GLESv2.so, if not some mesa package wasn't installed.
+
+Try
+
+`apt-get install *mesa*es2*`
+
+**GL_LIBS UNDEFINED during Cmake run**
