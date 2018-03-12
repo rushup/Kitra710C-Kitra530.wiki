@@ -225,5 +225,3 @@ It must contain Egl.so and GLESv2.so, if not some mesa package wasn't installed.
 Try
 
 `apt-get install *mesa*es2*`
-
-**GL_LIBS UNDEFINED during Cmake run**
