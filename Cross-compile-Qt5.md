@@ -137,6 +137,74 @@ You can now deploy your project remotely on Artik710 or on your Desktop sharing 
 
 [[/cross-compile-qt5-res/img6.PNG]]
 
-## 2. Setup PC (Any) - Method 2 (cmake)
+## 2. Setup PC (Generic Linux) - Method 2 (cmake)
 
-*TODO*
+### Install Qt
+
+Download Qt from [LINK](https://www.qt.io/)
+
+Select the OpenSource version and select Qt5.9.2 during the installation.
+
+### Install Compiler and CMake
+
+```bash
+apt-get update
+sudo apt install gcc-aarch64-linux-gnu g++-aarch64-linux-gnu gdb-multiarch cmake
+```
+
+### Copy sysroot to you PC or do a remote mount
+
+`sudo apt-get install sshfs`
+`mkdir -p ~/artik710_sysroot_remote`
+`sshfs root@{board_ip}:/ ~/artik710_sysroot_remote`
+
+### Create a Custom Qt Kit
+
+- Devices->Add Devices
+
+Select "Generic Linux Device" and insert the ip address of your board named "Artik710-Cmake"
+
+- Options->Build&Run->Debugger
+
+Check that gdb-multiarch are detected, if not add it manually.
+
+[[/cross-compile-qt5-res/img4.PNG]]
+
+- Options->Build&Run->Compiler
+
+Check that GCC arm64 and G++ arm64 are detected, if not add them manually.
+
+[[/cross-compile-qt5-res/img3.PNG]]
+
+- Options->Build&Run->CMake
+
+Check that Cmake is detected, if not add it manually.
+
+[[/cross-compile-qt5-res/cmake.PNG]]
+
+- Options->Build&Run->Kits
+
+Add a new kit with the following configuration:
+
+[[/cross-compile-qt5-res/cmake_conf.PNG]]
+
+Now change "Cmake Configuration" by clicking "Change" button, like this:
+
+`CMAKE_CXX_COMPILER:STRING=%{Compiler:Executable:Cxx}`
+`CMAKE_C_COMPILER:STRING=%{Compiler:Executable:C}`
+`CMAKE_DEVICE:STRING=ARTIK710`
+`CMAKE_SYSROOT:STRING=<sysroot_path>`
+
+- Download example project HERE
+
+Select **Artik710-CMake** and both **Desktop GCC 64bit** as targets.
+
+On Project->Artik710->Run->Run enviroment add the following:
+
+QT_QPA_EGLFS_KMS_CONFIG {kms.json location}
+
+[[/cross-compile-qt5-res/img5.PNG]]
+
+You can now deploy your project remotely on Artik710 or on your Desktop sharing the same source code.
+
+[[/cross-compile-qt5-res/img6.PNG]]
