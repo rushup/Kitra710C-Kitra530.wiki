@@ -1,6 +1,14 @@
-Artik's ethernet has a random MAC generated during boot.
+By default MAC address is randomly generated during boot.
 
-To get a unique MAC you can extract the MAC from wlan0 and set it to eth0.
+Artik generate a random fixed address during boot and stores is in a MMC section called factory-info.
+
+We need to read from factory-info the fixed mac address and set it to the ethernet interface, if this mac does not exist we can create a new one at the first boot.
+
+`wget https://github.com/rushup/artik710-factory-info/releases/download/v1/factory-info -O /usr/bin/factory_info`
+
+You can also use the above tool to set custom purchased mac address.
+
+More information [HERE](https://github.com/rushup/artik710-factory-info)
 
 ### Create script for changing MAC address
 ```
@@ -12,16 +20,15 @@ Copy the following:
 ```
 #!/bin/sh
 
-# Get wlan0 mac
-HWaddr=`ifconfig -a | grep wlan0 | grep HWaddr | sed 's/.*HWaddr //'`
+/usr/bin/factory_info gen_ethaddr_once
 
-# set wlan0 mac to eth0
-ifconfig eth0 hw ether $HWaddr
+ifconfig eth0 hw ether $(/usr/bin/factory_info read ethaddr)
 
 HWaddr=`ifconfig -a | grep eth0 | grep HWaddr | sed 's/.*HWaddr //'`
 echo "ETH0_HWaddr: $HWaddr"
 
 exit 0
+
 
 ```
 
@@ -30,7 +37,7 @@ exit 0
 
 ### Create systemd service
 
-`vi /etc/systemd/system/macspoof.service`
+`vi /etc/systemd/system/macfix.service`
 
 Copy the following:
 ```
@@ -50,7 +57,7 @@ WantedBy=multi-user.target
 ```
 
 ### Enable service
-`systemctl enable macspoof.service`
+`systemctl enable macfix.service`
 
 ### More
 
