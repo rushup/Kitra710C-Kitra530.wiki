@@ -1,3 +1,5 @@
+## NOTE: This issue was fixed in v0.4 image version, so if you use the last image the MAC is already unique and derived from CPU serial number
+
 By default MAC address is randomly generated during boot.
 
 Artik generate a random fixed address during boot and stores is in a MMC section called factory-info.
