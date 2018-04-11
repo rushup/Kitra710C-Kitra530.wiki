@@ -65,3 +65,9 @@ WantedBy=multi-user.target
 `systemctl enable bluetooth-ssh`
 
 `systemctl restart bluetooth-ssh`
+
+### Enable root login (optional)
+
+`echo "rfcomm0" >> /etc/securetty`
+
+
