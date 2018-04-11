@@ -14,6 +14,10 @@ To
 
 And save.
 
+### Change discoverable timeout
+
+Edit /etc/bluetooth/main.conf and set DiscoverableTimeout to 0
+
 ### Create a new script that will create the server and enable discovery:
 
 **WARNING**: With this configuration bluetooth pairing is acceppted by default and so the device is vulnerable to undesired connection. To disable it set 'pairable' to off.
