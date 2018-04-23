@@ -79,7 +79,7 @@ WantedBy=multi-user.target
 
 ### Windows
 
-Add a new Bluetooth device on Windows settings, go to "Advanced options"->"COM Port" and check on with COM port the device was mapped. You need to write down the out port.
+Add a new Bluetooth device on Windows settings, go to "Advanced options"->"COM Port" and check on which COM port the device was mapped. You need to write down the out port.
 
 Open any terminal like Putty or TeraTerm and use the Serial COM read before.
 
