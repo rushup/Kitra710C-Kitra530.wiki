@@ -1,5 +1,3 @@
-# **NOT YET COMPLETED GUIDE**
-
 ## 1. Setup board
 
 ```bash
