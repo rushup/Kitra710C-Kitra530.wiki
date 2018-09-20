@@ -42,6 +42,13 @@ Create a file 'kms.json' in your root directory to hold the configuration parame
 }
 ```
 
+Add these lines to your /etc/profile or other start-up batch file to point Qt to the right parameters. Use the path you chose above for 'kms.json' and then reload it.
+
+```
+export QT_QPA_PLATFORM=eglfs
+export QT_QPA_EGLFS_KMS_CONFIG=~/kms.json
+```
+
 Download [qt5.9.2_full_inst_os3.0.0_plat-x64-xplat-arm64](http://www.rushup.tech/files/qt5.9.2_full_inst_os3.0.0_plat-x64-xplat-arm64.tar.gz) on your HOST PC and then copy it to your board.
 
 It contains full set of qt libraries, including charts and controls.
